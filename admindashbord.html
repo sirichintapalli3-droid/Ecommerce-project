@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Admin</h2>
+  <button onclick="showPage('dashboard')">Dashboard</button>
+  <button onclick="showPage('products')">Products</button>
+  <button onclick="showPage('chats')">Chats</button>
+  <button onclick="showPage('charts')">Charts</button>
+</div>
+
+<div class="main">
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="page active">
+    <h1>Dashboard</h1>
+    <div class="cards">
+      <div class="card">📦 Products: <span id="count">0</span></div>
+      <div class="card">💬 Messages: 12</div>
+      <div class="card">💰 Revenue: ₹50,000</div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div id="products" class="page">
+    <h1>Products</h1>
+
+    <div class="form">
+      <input id="name" placeholder="Product Name">
+      <input id="price" placeholder="Price">
+      <input id="image" placeholder="Image URL">
+      <button onclick="addProduct()">Add</button>
+    </div>
+
+    <div id="productList"></div>
+  </div>
+
+  <!-- CHATS -->
+  <div id="chats" class="page">
+    <h1>Chats</h1>
+    <div class="chat-box">
+      <div id="messages"></div>
+      <input id="msg" placeholder="Type message...">
+      <button onclick="sendMsg()">Send</button>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div id="charts" class="page">
+    <h1>Analytics</h1>
+
+    <canvas id="salesChart"></canvas>
+    <canvas id="productChart"></canvas>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Payment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins;
+  background:#0f172a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  color:white;
+}
+
+.box{
+  width:400px;
+  padding:20px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+}
+
+input,select{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+  border:none;
+}
+
+.method-btn{
+  width:24%;
+  padding:10px;
+  margin:6px 0;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#1e293b;
+  color:white;
+}
+
+.method-btn:hover{
+  background:#334155;
+}
+
+.section{
+  display:none;
+  margin-top:10px;
+}
+
+.pay-btn{
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,#00c6ff,#0072ff);
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>💳 Checkout</h2>
+
+<!-- ADDRESS -->
+<input placeholder="Name">
+<input placeholder="Address">
+<input placeholder="City">
+<input placeholder="Pincode">
+
+<!-- SELECT METHOD -->
+<h3>Select Payment Method</h3>
+
+<button class="method-btn" onclick="show('upi')">📱 UPI</button>
+<button class="method-btn" onclick="show('card')">💳 Card</button>
+<button class="method-btn" onclick="show('cod')">💵 Cash on Delivery</button>
+<button class="method-btn" onclick="show('cod')">🪙 phone pay</button>
+
+<!-- UPI -->
+<div id="upi" class="section">
+  <input placeholder="Enter UPI ID">
+</div>
+
+<!-- CARD -->
+<div id="card" class="section">
+  <input placeholder="Card Number">
+  <input placeholder="Expiry">
+  <input placeholder="CVV">
+</div>
+
+<!-- COD -->
+<div id="cod" class="section">
+  <p>💵 Pay after delivery</p>
+</div>
+
+<button class="pay-btn" onclick="pay()">Pay Now</button>
+
+</div>
+
+<script>
+function show(type){
+  document.getElementById("upi").style.display="none";
+  document.getElementById("card").style.display="none";
+  document.getElementById("cod").style.display="none";
+
+  document.getElementById(type).style.display="block";
+}
+
+function pay(){
+  alert("Payment Successful 🎉");
+  window.location.href="index.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIRI Store</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="left">
+    <h2 class="logo">SIRI STORE 🛍️</h2>
+  </div>
+
+<div class="right">
+  <a href="login.html" class="btn">Login</a>
+  <a href="register.html" class="btn">Register</a>
+  </div>
+  
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <h1>Welcome to SIRI Store ✨</h1>
+  <p>Discover Amazing Products at Best Prices</p>
+  <a href="register.html" class="shop-btn">Start Shopping</a>
+</section>
+<!-- ADMIN ICON -->
+<div class="admin-icon" onclick="openLogin()">
+  <img src="https://cdn-icons-png.flaticon.com/512/2202/2202112.png">
+</div>
+
+<!-- LOGIN POPUP -->
+<div id="adminModal" class="modal">
+  <div class="modal-box">
+    <h3>Admin Login</h3>
+
+    <input type="text" id="adminUser" placeholder="Username">
+    <input type="password" id="adminPass" placeholder="Password">
+
+    <button onclick="checkAdmin()">Login</button>
+    <button onclick="closeLogin()" class="close">Cancel</button>
+  </div>
+</div>
+<script>
+function openLogin() {
+  document.getElementById("adminModal").style.display = "flex";
+}
+
+function closeLogin() {
+  document.getElementById("adminModal").style.display = "none";
+}
+
+function checkAdmin() {
+  let user = document.getElementById("adminUser").value;
+  let pass = document.getElementById("adminPass").value;
+
+  if (user === "admin" && pass === "1234") {
+    window.location.href = "admindashbord.html";
+  } else {
+    alert("Wrong credentials");
+  }
+}
+</script>
+
+</body>
+</html>
